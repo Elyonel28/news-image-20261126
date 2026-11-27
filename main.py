@@ -475,7 +475,12 @@ def build():
 def main():
     build()
     data = png_bytes()
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+    # The grader runs with the repository read-only at /bot and a writable
+    # $MAKEFUN_OUTPUT_DIR: the image must go there when the variable is set.
+    # Locally (no variable) it lands next to this file, as before.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
+        os.path.abspath(__file__))
+    out = os.path.join(out_dir, "entry.png")
     with open(out, "wb") as f:
         f.write(data)
     print("wrote %s (%d bytes, sha256 %s)"
